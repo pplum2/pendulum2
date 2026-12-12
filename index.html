@@ -1,77 +1,59 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chaotic Pendulum</title>
-
-  <!-- Three.js via importmap (ES modules) -->
-  <script type="importmap">
-  {
-    "imports": {
-      "three":           "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/":   "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
-  }
-  </script>
-
-  <link rel="stylesheet" href="css/styles.css">
-</head>
-<body>
-
-  <!-- ── Sidebar nav ────────────────────────────────────────────── -->
-  <aside id="sidebar">
-    <div class="sidebar-logo">
-      <h1>Pendulum</h1>
-      <p>Baker &amp; Gollub<br>Chaotic Dynamics</p>
-    </div>
-
-    <nav>
-      <div class="nav-section">Simulation</div>
-
-      <div class="nav-item active" data-view="pendulum">
-        <span class="nav-icon">◎</span>
-        <span class="nav-label">Pendulum</span>
-      </div>
-
-      <div class="nav-item" data-view="generator">
-        <span class="nav-icon">⚡</span>
-        <span class="nav-label">Generator</span>
-      </div>
-
-      <div class="nav-section">Visualisation</div>
-
-      <div class="nav-item" data-view="phase2d">
-        <span class="nav-icon">∿</span>
-        <span class="nav-label">Phase 2D</span>
-      </div>
-
-      <div class="nav-item" data-view="phase3d">
-        <span class="nav-icon">◈</span>
-        <span class="nav-label">Phase 3D</span>
-      </div>
-
-      <div class="nav-item" data-view="poincare">
-        <span class="nav-icon">⊕</span>
-        <span class="nav-label">Poincaré</span>
-      </div>
-    </nav>
-
-    <div class="sidebar-footer">
-      d²θ/dt² = −(1/q)ω<br>
-      − sinθ + g·cos(Ω<sub>D</sub>t)
-    </div>
-  </aside>
-
-  <!-- ── Main content ───────────────────────────────────────────── -->
-  <main id="main">
-    <div id="view-pendulum"  class="view"></div>
-    <div id="view-generator" class="view"></div>
-    <div id="view-phase2d"   class="view"></div>
-    <div id="view-phase3d"   class="view"></div>
-    <div id="view-poincare"  class="view"></div>
-  </main>
-
-  <script type="module" src="js/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pendulum · Dynamics studio</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="css/studio.css" />
+  </head>
+  <body>
+    <header>
+      <strong><i>◉</i> Pendulum</strong><a href="lab.html">Analysis tools →</a>
+    </header>
+    <main>
+      <section>
+        <div class="tag">01 / Physical view</div>
+        <h1>Driven pendulum</h1>
+        <div id="stage"><canvas id="scale"></canvas></div>
+        <div class="controls">
+          <button id="play">Ⅱ　Pause</button><button id="reset">↺　Reset</button
+          ><select id="speed" aria-label="Playback speed">
+            <option value=".25">0.25×</option>
+            <option value=".5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+          </select>
+        </div>
+      </section>
+      <aside>
+        <div class="tag">02 / Parameters</div>
+        <h2>Motion</h2>
+        <div class="modes">
+          <button>Free</button><button>Driven</button><button>Chaotic</button>
+        </div>
+        <div id="sliders"></div>
+        <div class="tag">03 / Live signal</div>
+        <div class="values">
+          <div>Angle<output id="angle"></output></div>
+          <div>Velocity<output id="velocity"></output></div>
+        </div>
+        <canvas
+          id="signal"
+          width="640"
+          height="190"
+          aria-label="Angular velocity over the last 12 simulation time units"
+        ></canvas>
+        <small>Angular velocity · last 12 time units</small>
+      </aside>
+    </main>
+    <script type="module" src="js/studio.js"></script>
+  </body>
 </html>
